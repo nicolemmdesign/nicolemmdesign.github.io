@@ -33,7 +33,7 @@ Plain HTML + CSS. No coding tools needed: every change is editing a text file.
   },
 ```
 
-Add `size: "wide",` to make a project take two columns on the home page.
+Tip: the cover photo is shown as a square, so a square photo (e.g. 1500 × 1500 px) looks best.
 
 ## Remove or reorder projects
 

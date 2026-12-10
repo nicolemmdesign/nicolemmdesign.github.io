@@ -9,9 +9,8 @@
        and change the text. The first project in the list shows first on the site.
 
   "folder" must match the folder name exactly.
-  "cover" is the photo shown on the home page.
+  "cover" is the square photo shown on the home page (a square photo looks best).
   "photos" are the big photos shown on the project page, in order.
-  "size" (optional): "wide" makes it take two columns on the home page.
 */
 
 const SITE = {
@@ -29,7 +28,6 @@ const PROJECTS = [
     title: "Desk Lamp",
     year: "2026",
     type: "Lighting · Product design",
-    size: "wide",
     cover: "cover.svg",
     photos: ["photo-1.svg", "photo-2.svg"],
     description:
@@ -81,7 +79,6 @@ const PROJECTS = [
     title: "Bike Light",
     year: "2024",
     type: "Mobility",
-    size: "wide",
     cover: "cover.svg",
     photos: ["photo-1.svg", "photo-2.svg"],
     description: "Placeholder text.",

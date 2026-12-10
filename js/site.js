@@ -21,9 +21,9 @@
   if (grid) {
     grid.innerHTML = PROJECTS.map(
       (p, i) => `
-      <a class="card ${p.size === "wide" ? "wide" : ""}" href="project.html#${encodeURIComponent(p.folder)}" style="--i:${i}">
-        <div class="frame"><img src="${src(p, p.cover)}" alt="${esc(p.title)}" loading="lazy"></div>
-        <div class="meta"><span class="t">${esc(p.title)}</span><span class="m">${esc(p.type)}</span><span class="y">${esc(p.year)}</span></div>
+      <a class="card" href="project.html#${encodeURIComponent(p.folder)}" style="--i:${i}">
+        <img src="${src(p, p.cover)}" alt="${esc(p.title)}" loading="lazy">
+        <span class="label">${esc(p.title)}</span>
       </a>`
     ).join("");
   }
@@ -52,7 +52,7 @@
         ${(p.photos || []).map((f) => `<img src="${src(p, f)}" alt="${esc(p.title)}" loading="lazy">`).join("")}
       </div>
       <nav class="p-next">
-        <a href="index.html">← All work</a>
+        <a href="index.html">← All projects</a>
         <a href="project.html#${encodeURIComponent(next.folder)}">Next: ${esc(next.title)} →</a>
       </nav>`;
   }
