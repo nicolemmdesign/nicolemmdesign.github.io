@@ -7,12 +7,13 @@
   <meta name="claude:search" content="A minimal industrial design portfolio website with a grid of equal rounded square project photos, three per row, individual project pages and a Contact page with photos, bio and links. All white, small clean sans-serif type and a one-line footer. Placeholder projects for now.">
   <meta name="description" content="Industrial design portfolio">
   <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem("lang")==="es")document.documentElement.lang="es"}catch(e){}</script>
 </head>
 <body>
   <header class="top">
     <a class="name" href="index.html" data-name></a>
     <span class="tag" data-tagline></span>
-    <nav><a href="index.html">Projects</a><a href="contact.html">Contact</a></nav>
+    <nav><a href="index.html" data-es="Proyectos">Projects</a><a href="contact.html" data-es="Contacto">Contact</a><span class="langs"><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="es">ES</button></span></nav>
   </header>
   <main id="project"></main>
   <footer class="foot">

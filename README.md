@@ -42,3 +42,11 @@ Delete or move blocks in `js/projects.js`. The order in the file is the order on
 ## Or just ask Claude
 
 In this project, say things like "add my new lamp project, photos attached" or "make the background white". Claude edits the files and publishes the change.
+
+## English / Spanish
+
+The site has an EN / ES switch in the top bar (it remembers the visitor's choice).
+
+- Short texts: the English goes between the tags and the Spanish in `data-es`, e.g. `<a data-es="Proyectos">Projects</a>`.
+- Long texts (the bio in `contact.html`): one block with `class="lang-en"` and one with `class="lang-es"`.
+- Projects: in `js/projects.js` you can add `title_es`, `type_es`, `description_es` and `details_es`. If they're missing, the English is shown.

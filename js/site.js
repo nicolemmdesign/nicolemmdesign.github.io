@@ -1,11 +1,39 @@
-// Builds the pages from js/projects.js. You normally don't need to touch this file.
+// Builds the pages from js/projects.js and handles the English / Spanish switch.
+// You normally don't need to touch this file.
 (function () {
   const $ = (s) => document.querySelector(s);
   const esc = (t) =>
     String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const src = (p, file) => "projects/" + p.folder + "/" + file;
 
-  // Shared header + footer bits
+  // ----- Language -----
+  // Small texts: <a data-es="Proyectos">Projects</a>  (English in the tag, Spanish in data-es)
+  // Long texts:  <div class="lang-en">…</div> <div class="lang-es">…</div>
+  // Projects:    title_es, type_es, description_es, details_es in js/projects.js (optional)
+  let lang = document.documentElement.lang === "es" ? "es" : "en";
+  const tr = (p, key) => (lang === "es" && p[key + "_es"]) || p[key];
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-es]").forEach((el) => {
+      if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+      el.textContent = lang === "es" ? el.dataset.es : el.dataset.en;
+    });
+    document.querySelectorAll("[data-setlang]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.setlang === lang))
+    );
+    renderGrid();
+    renderProject();
+  }
+  document.querySelectorAll("[data-setlang]").forEach((b) =>
+    b.addEventListener("click", () => {
+      lang = b.dataset.setlang;
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      applyLang();
+    })
+  );
+
+  // ----- Shared header + footer bits -----
   document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = SITE.name));
   document.querySelectorAll("[data-tagline]").forEach((el) => (el.textContent = SITE.tagline));
   document.querySelectorAll("[data-email]").forEach((el) => {
@@ -16,45 +44,49 @@
   document.querySelectorAll("[data-linkedin]").forEach((el) => (el.href = SITE.linkedin));
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  // Home: project grid
-  const grid = $("#grid");
-  if (grid) {
+  // ----- Home: project grid -----
+  function renderGrid() {
+    const grid = $("#grid");
+    if (!grid) return;
     grid.innerHTML = PROJECTS.map(
       (p, i) => `
       <a class="card" href="project.html#${encodeURIComponent(p.folder)}" style="--i:${i}">
-        <img src="${src(p, p.cover)}" alt="${esc(p.title)}" loading="lazy">
-        <span class="label">${esc(p.title)}</span>
+        <img src="${src(p, p.cover)}" alt="${esc(tr(p, "title"))}" loading="lazy">
+        <span class="label">${esc(tr(p, "title"))}</span>
       </a>`
     ).join("");
   }
 
-  // Project page
-  const proj = $("#project");
-  if (proj) {
+  // ----- Project page -----
+  function renderProject() {
+    const proj = $("#project");
+    if (!proj) return;
     const slug = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get("p");
-    const i = PROJECTS.findIndex((p) => p.folder === slug);
-    const p = PROJECTS[i] || PROJECTS[0];
+    const p = PROJECTS.find((x) => x.folder === slug) || PROJECTS[0];
     const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
-    document.title = p.title + " — " + SITE.name;
+    const es = lang === "es";
+    document.title = tr(p, "title") + " — " + SITE.name;
     proj.innerHTML = `
       <header class="p-head">
-        <h1>${esc(p.title)}</h1>
+        <h1>${esc(tr(p, "title"))}</h1>
         <div class="p-info">
-          <p class="p-desc">${esc(p.description || "")}</p>
+          <p class="p-desc">${esc(tr(p, "description") || "")}</p>
           <ul class="p-details">
-            <li>${esc(p.type)}</li><li>${esc(p.year)}</li>
-            ${(p.details || []).map((d) => `<li>${esc(d)}</li>`).join("")}
+            <li>${esc(tr(p, "type"))}</li><li>${esc(p.year)}</li>
+            ${(tr(p, "details") || []).map((d) => `<li>${esc(d)}</li>`).join("")}
           </ul>
         </div>
       </header>
       <div class="p-photos">
-        <img src="${src(p, p.cover)}" alt="${esc(p.title)}">
-        ${(p.photos || []).map((f) => `<img src="${src(p, f)}" alt="${esc(p.title)}" loading="lazy">`).join("")}
+        <img src="${src(p, p.cover)}" alt="${esc(tr(p, "title"))}">
+        ${(p.photos || []).map((f) => `<img src="${src(p, f)}" alt="${esc(tr(p, "title"))}" loading="lazy">`).join("")}
       </div>
       <nav class="p-next">
-        <a href="index.html">← All projects</a>
-        <a href="project.html#${encodeURIComponent(next.folder)}">Next: ${esc(next.title)} →</a>
+        <a href="index.html">← ${es ? "Todos los proyectos" : "All projects"}</a>
+        <a href="project.html#${encodeURIComponent(next.folder)}">${es ? "Siguiente" : "Next"}: ${esc(tr(next, "title"))} →</a>
       </nav>`;
   }
+
+  applyLang();
+  window.addEventListener("hashchange", () => { renderProject(); window.scrollTo(0, 0); });
 })();
-window.addEventListener("hashchange", () => { if (document.querySelector("#project")) location.reload(); });

@@ -33,7 +33,11 @@ img { display: block; width: 100%; height: auto; }
 }
 .top .name { font-weight: 500; }
 .top .tag { color: var(--muted); text-align: center; }
-.top nav { justify-self: end; display: flex; gap: 24px; }
+.top nav { justify-self: end; display: flex; align-items: center; gap: 24px; }
+.langs { display: flex; gap: 2px; margin-left: 4px; }
+.langs button { font: inherit; font-size: 12px; background: none; border: 0; padding: 4px 6px; border-radius: 6px; color: var(--muted); cursor: pointer; }
+.langs button[aria-pressed="true"] { color: var(--ink); background: #f2f2f2; }
+.langs button:focus-visible, .top nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .top nav a { color: var(--muted); transition: color .2s; }
 .top nav a:hover, .top nav a[aria-current="page"] { color: var(--ink); }
 
@@ -77,7 +81,7 @@ img { display: block; width: 100%; height: auto; }
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 60px);
   padding: clamp(30px, 5vw, 70px) var(--pad) clamp(50px, 8vw, 100px);
 }
-.about .photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+.about .photos { display: grid; gap: var(--gap); align-items: start; max-width: 460px; }
 .about .photos img { border-radius: var(--radius); }
 .about .text h1 { font-size: 20px; font-weight: 500; line-height: 1.3; margin-bottom: 18px; max-width: 32ch; }
 .about .text p { max-width: 55ch; margin-bottom: 12px; }
@@ -88,6 +92,10 @@ img { display: block; width: 100%; height: auto; }
 .contact li { display: grid; grid-template-columns: 7em 1fr; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .contact span { color: var(--muted); }
 .contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.bio p { max-width: 58ch; margin-bottom: 12px; font-size: 15px; }
+.contact .v { color: var(--ink); }
+html[lang="es"] .lang-en, html:not([lang="es"]) .lang-es { display: none; }
 
 /* ===== Footer ===== */
 .foot {
@@ -106,6 +114,7 @@ img { display: block; width: 100%; height: auto; }
 @media (max-width: 560px) {
   .top { grid-template-columns: 1fr auto; }
   .top .tag { display: none; }
+  .top nav { gap: 14px; }
   .about .lists { grid-template-columns: 1fr; }
   :root { --radius: 10px; --pad: 20px; }
 }

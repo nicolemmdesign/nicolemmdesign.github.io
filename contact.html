@@ -7,34 +7,44 @@
   <meta name="claude:search" content="A minimal industrial design portfolio website with a grid of equal rounded square project photos, three per row, individual project pages and a Contact page with photos, bio and links. All white, small clean sans-serif type and a one-line footer. Placeholder projects for now.">
   <meta name="description" content="Industrial design portfolio">
   <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem("lang")==="es")document.documentElement.lang="es"}catch(e){}</script>
 </head>
 <body>
   <header class="top">
     <a class="name" href="index.html" data-name></a>
     <span class="tag" data-tagline></span>
-    <nav><a href="index.html">Projects</a><a href="contact.html" aria-current="page">Contact</a></nav>
+    <nav><a href="index.html" data-es="Proyectos">Projects</a><a href="contact.html" aria-current="page" data-es="Contacto">Contact</a><span class="langs"><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="es">ES</button></span></nav>
   </header>
   <main class="about">
     <div class="photos">
-      <!-- Put your photos in images/about/ and change the file names here -->
-      <img src="images/about/me-1.svg" alt="Portrait">
-      <img src="images/about/me-2.svg" alt="In the workshop">
+      <!-- Your photos live in images/about/. To add a second photo, copy the line below and change the file name. -->
+      <img src="images/about/nicole.jpg" alt="Nicole Medina">
     </div>
     <div class="text">
-      <h1>Hi, I'm Nicole. I design objects people want to pick up.</h1>
-      <p>Placeholder text. A few lines about you: where you studied, what you love designing, and how you work (sketching, prototyping, testing).</p>
-      <p>Placeholder text. What you're looking for now: a job, an internship, freelance work, collaborations.</p>
+      <div class="bio lang-en">
+        <p>I'm Nicole Medina, an Industrial Design Engineer who graduated from Elisava. I see myself as a curious, creative person who is always on the move. I love turning ideas into tangible experiences, exploring materials, playing with form and losing track of time in a workshop.</p>
+        <p>My approach moves between the technical and the artistic: I enjoy the conceptual process just as much as the more hands-on side of development and making.</p>
+        <p>I'm an enthusiastic person, with an energy that keeps me learning and experimenting. I'm looking to surround myself with creative teams that value innovation, aesthetics and authenticity, where I can find new challenges that help me expand my horizons.</p>
+      </div>
+      <div class="bio lang-es">
+        <p>Soy Nicole Medina, ingeniera de Diseño Industrial graduada en Elisava. Me considero una persona curiosa, creativa y siempre en movimiento. Me apasiona transformar ideas en experiencias tangibles, explorar materiales, jugar con las formas y perder la noción del tiempo en un taller.</p>
+        <p>Mi enfoque se mueve entre lo técnico y lo artístico: disfruto tanto del proceso de conceptualización como de la parte más práctica del desarrollo y la ejecución.</p>
+        <p>Soy una persona entusiasta, con una energía que me lleva a seguir aprendiendo y a experimentar. Busco rodearme de equipos creativos que valoren la innovación, la estética y la autenticidad, donde pueda encontrar nuevos retos que me permitan expandir mis horizontes.</p>
+      </div>
       <ul class="contact">
         <li><span>Email</span><a data-email></a></li>
-        <li><span>LinkedIn</span><a data-linkedin target="_blank" rel="noopener">linkedin.com/in/…</a></li>
-        <li><span>Instagram</span><a data-instagram target="_blank" rel="noopener">@…</a></li>
-        <li><span>Based in</span>Spain</li>
+        <li><span>LinkedIn</span><a data-linkedin target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><span>Instagram</span><a data-instagram target="_blank" rel="noopener">Instagram</a></li>
+        <li><span data-es="Ubicación">Based in</span><span class="v" data-es="España">Spain</span></li>
       </ul>
       <div class="lists">
-        <div><h2>Skills</h2><ul><li>Product design</li><li>3D modelling &amp; rendering</li><li>Prototyping</li><li>CMF</li></ul></div>
-        <div><h2>Tools</h2><ul><li>SolidWorks</li><li>Rhino</li><li>KeyShot</li><li>Adobe Suite</li></ul></div>
-        <div><h2>Education</h2><ul><li>Industrial Design Engineering, [University], [Year]</li></ul></div>
-        <div><h2>Languages</h2><ul><li>Spanish</li><li>English</li></ul></div>
+        <div><h2 data-es="Formación">Education</h2><ul><li data-es="Ingeniería en Diseño Industrial, Elisava">Industrial Design Engineering, Elisava</li></ul></div>
+        <div><h2 data-es="Idiomas">Languages</h2><ul>
+          <li data-es="Catalán (nativo)">Catalan (native)</li>
+          <li data-es="Castellano (nativo)">Spanish (native)</li>
+          <li data-es="Inglés (C1)">English (C1)</li>
+          <li data-es="Francés (B2)">French (B2)</li>
+        </ul></div>
       </div>
     </div>
   </main>
