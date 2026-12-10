@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About</title>
+  <meta name="claude:search" content="A minimal industrial design portfolio website with a grid of colourful project photos, individual project pages and a short About page. Off-white background, clean sans-serif type and a dark footer with contact links. Placeholder projects for now.">
+  <meta name="description" content="Industrial design portfolio">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="index.html" data-name></a>
+    <span class="tag" data-tagline></span>
+    <nav><a href="index.html">Work</a><a href="about.html" aria-current="page">About</a></nav>
+  </header>
+  <main class="about">
+    <div class="photos">
+      <!-- Put your photos in images/about/ and change the file names here -->
+      <img src="images/about/me-1.svg" alt="Portrait">
+      <img src="images/about/me-2.svg" alt="In the workshop">
+    </div>
+    <div class="text">
+      <h1>Hi, I'm Emma. I design objects people want to pick up.</h1>
+      <p>Placeholder text. A few lines about you: where you studied, what you love designing, and how you work (sketching, prototyping, testing).</p>
+      <p>Placeholder text. What you're looking for now: a job, an internship, freelance work, collaborations.</p>
+      <div class="lists">
+        <div><h2>Skills</h2><ul><li>Product design</li><li>3D modelling &amp; rendering</li><li>Prototyping</li><li>CMF</li></ul></div>
+        <div><h2>Tools</h2><ul><li>SolidWorks</li><li>Rhino</li><li>KeyShot</li><li>Adobe Suite</li></ul></div>
+        <div><h2>Education</h2><ul><li>Industrial Design Engineering, [University], [Year]</li></ul></div>
+        <div><h2>Languages</h2><ul><li>Spanish</li><li>English</li></ul></div>
+      </div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="big">Let's make something.<br><a data-email></a></div>
+    <div class="links"><a data-instagram target="_blank" rel="noopener">Instagram</a><a data-linkedin target="_blank" rel="noopener">LinkedIn</a></div>
+    <small>© <span data-year></span> <span data-name></span></small>
+  </footer>
+  <script src="js/projects.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
