@@ -1,4 +1,4 @@
-# Emma's portfolio website
+# Nicole Medina: portfolio website
 
 Plain HTML + CSS. No coding tools needed: every change is editing a text file.
 
@@ -8,8 +8,8 @@ Plain HTML + CSS. No coding tools needed: every change is editing a text file.
 |---|---|
 | `js/projects.js` | **Your projects and your name/email/links.** This is the file you'll edit most. |
 | `projects/<name>/` | One folder per project, holding its photos. |
-| `about.html` | The About page text. |
-| `images/about/` | Your photos for the About page. |
+| `contact.html` | The Contact page: your photos, a short bio and your links. |
+| `images/about/` | Your photos for the Contact page. |
 | `css/style.css` | Colours, fonts and spacing (the top of the file has the main colours). |
 | `index.html` | Home page (the intro sentence is in here). |
 

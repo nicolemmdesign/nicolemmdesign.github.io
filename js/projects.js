@@ -15,8 +15,8 @@
 */
 
 const SITE = {
-  name: "Emma [Surname]",
-  tagline: "Industrial design engineer",
+  name: "Nicole Medina",
+  tagline: "", // middle of the top bar: leave empty, or write something here later
   email: "hello@example.com",
   instagram: "https://instagram.com/",
   linkedin: "https://linkedin.com/",
