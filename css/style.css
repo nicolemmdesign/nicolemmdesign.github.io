@@ -6,7 +6,7 @@
   --line: #ececec;      /* thin lines */
   --tile: #f4f4f4;      /* background behind photos while they load */
   --gap: clamp(12px, 1.6vw, 22px);   /* space between squares */
-  --pad: clamp(16px, 3vw, 40px);     /* space at the page edges */
+  --pad: clamp(20px, 10vw, 170px);   /* space at the page edges (bigger = smaller squares) */
   --radius: 14px;                    /* roundness of the corners */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -39,7 +39,7 @@ img { display: block; width: 100%; height: auto; }
 /* ===== Project squares (home page) ===== */
 .grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap);
-  padding: 12px var(--pad) clamp(50px, 8vw, 100px);
+  padding: clamp(16px, 3vw, 44px) var(--pad) clamp(50px, 8vw, 100px);
 }
 .card {
   position: relative; display: block; aspect-ratio: 1 / 1;
@@ -105,7 +105,7 @@ img { display: block; width: 100%; height: auto; }
   .top { grid-template-columns: 1fr auto; }
   .top .tag { display: none; }
   .about .lists { grid-template-columns: 1fr; }
-  :root { --radius: 10px; }
+  :root { --radius: 10px; --pad: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card { animation: none; opacity: 1; }
