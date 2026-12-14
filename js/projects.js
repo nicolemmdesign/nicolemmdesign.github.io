@@ -29,7 +29,7 @@ const PROJECTS = [
     title: "PETRA",
     year: "2025",
     type: "",
-    cover: "01.jpg",
+    cover: "cover.jpg",
     photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "07.mp4", "05.jpg", "06.mp4"],
     // Several paragraphs: put each one in quotes, separated by commas, between [ ]
     description: [

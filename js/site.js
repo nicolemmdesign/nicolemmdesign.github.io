@@ -63,8 +63,8 @@
   }
 
   // ----- Project page -----
-  // The page is laid out as a story: each text paragraph sits next to a photo
-  // (alternating left / right), and extra photos go in between, in pairs or alone.
+  // Text together at the top, then the photos: small ones in rows of 3,
+  // and the LAST TWO photos/videos bigger, side by side.
   function renderProject() {
     const proj = $("#project");
     if (!proj) return;
@@ -76,39 +76,23 @@
     document.title = tr(p, "title") + " — " + SITE.name;
 
     const paras = [].concat(tr(p, "description") || []).filter(Boolean);
-    const files = (p.photos || []).slice();
-    const m = (f) => `<figure class="s-media">${media(p, f, alt, true)}</figure>`;
-    let extras = Math.max(0, files.length - paras.length);
-    const rows = [];
-    paras.forEach((t, i) => {
-      const f = files.shift();
-      const textFirst = i % 2 === 0;
-      const txt = `<div class="s-text">${i === 0 ? `<h1>${alt}</h1>` : ""}<p>${esc(t)}</p></div>`;
-      rows.push(f ? `<section class="s-split ${textFirst ? "" : "flip"}">${txt}${m(f)}</section>`
-                  : `<section class="s-only">${txt}</section>`);
-      // photos left over go between the text rows: two side by side, or one on its own
-      const gapsLeft = paras.length - 1 - i;
-      let take = gapsLeft > 0 ? Math.min(extras, extras >= 2 ? 2 : 1) : 0;
-      if (gapsLeft === 0) take = 0;
-      if (take === 2) rows.push(`<section class="s-duo">${m(files.shift())}${m(files.shift())}</section>`);
-      if (take === 1) rows.push(`<section class="s-solo">${m(files.shift())}</section>`);
-      extras -= take;
-    });
-    if (!paras.length) rows.push(`<section class="s-only"><div class="s-text"><h1>${alt}</h1></div></section>`);
-    // anything still left goes at the end, in pairs
-    while (files.length > 1) rows.push(`<section class="s-duo">${m(files.shift())}${m(files.shift())}</section>`);
-    if (files.length) rows.push(`<section class="s-solo">${m(files.shift())}</section>`);
-
+    const files = p.photos || [];
+    const split = files.length > 2 ? files.length - 2 : 0;
+    const m = (f) => `<figure class="g-item">${media(p, f, alt, true)}</figure>`;
     const info = [tr(p, "type"), ...(tr(p, "details") || []), p.year].filter(Boolean);
     proj.innerHTML = `
-      <div class="story">${rows.join("")}</div>
+      <header class="p-head">
+        <h1>${alt}</h1>
+        <div class="p-desc">${paras.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+      </header>
+      ${split ? `<div class="g-small">${files.slice(0, split).map(m).join("")}</div>` : ""}
+      <div class="g-big">${files.slice(split).map(m).join("")}</div>
       ${info.length ? `<ul class="p-info">${info.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
       <nav class="p-next">
         <a href="index.html">← ${es ? "Todos los proyectos" : "All projects"}</a>
         <a href="project.html#${encodeURIComponent(next.folder)}">${es ? "Siguiente" : "Next"}: ${esc(tr(next, "title"))} →</a>
       </nav>`;
   }
-
   applyLang();
   window.addEventListener("hashchange", () => { renderProject(); window.scrollTo(0, 0); });
 })();
