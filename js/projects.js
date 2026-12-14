@@ -27,6 +27,7 @@ const PROJECTS = [
   {
     folder: "petra",
     title: "PETRA",
+    label: "Petra", // name shown on the home page square (optional, otherwise the title)
     year: "2025",
     type: "",
     cover: "cover.jpg",

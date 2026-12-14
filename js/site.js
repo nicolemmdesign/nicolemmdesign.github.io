@@ -57,7 +57,7 @@
       (p, i) => `
       <a class="card" href="project.html#${encodeURIComponent(p.folder)}" style="--i:${i}">
         <img src="${src(p, p.cover)}" alt="${esc(tr(p, "title"))}" loading="lazy">
-        <span class="label">${esc(tr(p, "title"))}</span>
+        <span class="label">${esc(tr(p, "label") || tr(p, "title"))}</span>
       </a>`
     ).join("");
   }
