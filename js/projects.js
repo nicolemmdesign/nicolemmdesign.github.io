@@ -24,6 +24,16 @@ const SITE = {
 
 const PROJECTS = [
   {
+    folder: "petra",
+    title: "PETRA",
+    year: "",
+    type: "",
+    cover: "01.jpg",
+    photos: ["02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.mp4"],
+    description: "",
+    details: [],
+  },
+  {
     folder: "desk-lamp",
     title: "Desk Lamp",
     year: "2026",

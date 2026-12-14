@@ -5,6 +5,11 @@
   const esc = (t) =>
     String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const src = (p, file) => "projects/" + p.folder + "/" + file;
+  // A file ending in .mp4 / .webm / .mov is shown as a silent looping video, anything else as a photo
+  const media = (p, file, alt, lazy) =>
+    /\.(mp4|webm|mov)$/i.test(file)
+      ? `<video src="${src(p, file)}" autoplay muted loop playsinline preload="metadata" aria-label="${alt}"></video>`
+      : `<img src="${src(p, file)}" alt="${alt}"${lazy ? ' loading="lazy"' : ""}>`;
 
   // ----- Language -----
   // Small texts: <a data-es="Proyectos">Projects</a>  (English in the tag, Spanish in data-es)
@@ -72,14 +77,13 @@
         <div class="p-info">
           <p class="p-desc">${esc(tr(p, "description") || "")}</p>
           <ul class="p-details">
-            <li>${esc(tr(p, "type"))}</li><li>${esc(p.year)}</li>
-            ${(tr(p, "details") || []).map((d) => `<li>${esc(d)}</li>`).join("")}
+            ${[tr(p, "type"), p.year, ...(tr(p, "details") || [])].filter(Boolean).map((d) => `<li>${esc(d)}</li>`).join("")}
           </ul>
         </div>
       </header>
       <div class="p-photos">
-        <img src="${src(p, p.cover)}" alt="${esc(tr(p, "title"))}">
-        ${(p.photos || []).map((f) => `<img src="${src(p, f)}" alt="${esc(tr(p, "title"))}" loading="lazy">`).join("")}
+        ${media(p, p.cover, esc(tr(p, "title")), false)}
+        ${(p.photos || []).map((f) => media(p, f, esc(tr(p, "title")), true)).join("")}
       </div>
       <nav class="p-next">
         <a href="index.html">← ${es ? "Todos los proyectos" : "All projects"}</a>

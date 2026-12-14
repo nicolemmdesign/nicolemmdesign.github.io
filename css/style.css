@@ -71,8 +71,9 @@ img { display: block; width: 100%; height: auto; }
 .p-desc { max-width: 60ch; margin-bottom: 14px; }
 .p-details { list-style: none; color: var(--muted); }
 .p-photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: 0 var(--pad); align-items: start; }
-.p-photos img { border-radius: var(--radius); }
-.p-photos img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: cover; }
+.p-photos img, .p-photos video { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.p-photos > * { aspect-ratio: 4 / 5; object-fit: cover; }
+.p-photos > :first-child, .p-photos > :last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .p-next { display: flex; justify-content: space-between; padding: clamp(30px, 5vw, 60px) var(--pad); color: var(--muted); }
 .p-next a:hover { color: var(--ink); }
 
