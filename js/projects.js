@@ -26,7 +26,7 @@ const PROJECTS = [
   {
     folder: "petra",
     title: "PETRA",
-    year: "",
+    year: "2025",
     type: "",
     cover: "01.jpg",
     photos: ["02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.mp4"],

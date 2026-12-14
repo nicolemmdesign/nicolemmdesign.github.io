@@ -63,11 +63,15 @@ img { display: block; width: 100%; height: auto; }
 @keyframes fade { to { opacity: 1; } }
 
 /* ===== Project page ===== */
+.p-head, .p-photos, .p-year, .p-next { max-width: calc(var(--grid-width) + 2 * var(--pad)); margin: 0 auto; }
 .p-head {
   display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap);
   padding: clamp(30px, 5vw, 70px) var(--pad) clamp(24px, 3vw, 40px);
 }
-.p-head h1 { font-size: 20px; font-weight: 500; line-height: 1.2; }
+.p-head h1 { font-size: 16px; }
+.p-desc { font-size: 13px; }
+.p-year { padding: 18px var(--pad) 0; color: var(--muted); font-size: 12px; }
+.p-head h1 { font-weight: 500; line-height: 1.2; }
 .p-desc { max-width: 60ch; margin-bottom: 14px; }
 .p-desc p { margin-bottom: 12px; }
 .p-details { list-style: none; color: var(--muted); }

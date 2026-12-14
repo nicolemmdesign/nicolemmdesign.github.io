@@ -77,7 +77,7 @@
         <div class="p-info">
           <div class="p-desc">${[].concat(tr(p, "description") || []).map((t) => `<p>${esc(t)}</p>`).join("")}</div>
           <ul class="p-details">
-            ${[tr(p, "type"), p.year, ...(tr(p, "details") || [])].filter(Boolean).map((d) => `<li>${esc(d)}</li>`).join("")}
+            ${[tr(p, "type"), ...(tr(p, "details") || [])].filter(Boolean).map((d) => `<li>${esc(d)}</li>`).join("")}
           </ul>
         </div>
       </header>
@@ -85,6 +85,7 @@
         ${media(p, p.cover, esc(tr(p, "title")), false)}
         ${(p.photos || []).map((f) => media(p, f, esc(tr(p, "title")), true)).join("")}
       </div>
+      ${p.year ? `<p class="p-year">${esc(p.year)}</p>` : ""}
       <nav class="p-next">
         <a href="index.html">← ${es ? "Todos los proyectos" : "All projects"}</a>
         <a href="project.html#${encodeURIComponent(next.folder)}">${es ? "Siguiente" : "Next"}: ${esc(tr(next, "title"))} →</a>
