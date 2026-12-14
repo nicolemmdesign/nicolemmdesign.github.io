@@ -8,7 +8,7 @@
   // A file ending in .mp4 / .webm / .mov is shown as a silent looping video, anything else as a photo
   const media = (p, file, alt, lazy) =>
     /\.(mp4|webm|mov)$/i.test(file)
-      ? `<video src="${src(p, file)}" autoplay muted loop playsinline preload="metadata" aria-label="${alt}"></video>`
+      ? `<video src="${src(p, file)}" autoplay muted loop playsinline preload="auto" aria-label="${alt}"></video>`
       : `<img src="${src(p, file)}" alt="${alt}"${lazy ? ' loading="lazy"' : ""}>`;
 
   // ----- Language -----

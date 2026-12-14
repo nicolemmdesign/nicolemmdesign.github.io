@@ -29,7 +29,7 @@ const PROJECTS = [
     year: "2025",
     type: "",
     cover: "01.jpg",
-    photos: ["02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.mp4"],
+    photos: ["02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.mp4", "07.mp4"],
     // Several paragraphs: put each one in quotes, separated by commas, between [ ]
     description: [
       "The goal of this project was to take recycled plastics and turn them into a design product that gives value to the material. The challenge was to design an object of value that champions the use of waste, combining design, functionality and sustainability, so that it awakens emotion and affection in the user despite its origin.",
