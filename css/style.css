@@ -70,6 +70,7 @@ img { display: block; width: 100%; height: auto; }
 
 /* ===== Project page ===== */
 .p-head, .g-small, .g-big, .p-info, .p-next { max-width: calc(var(--grid-width) + 2 * var(--pad)); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.g-big { max-width: calc(var(--grid-width) * 1.3 + 2 * var(--pad)); margin-top: clamp(20px, 3vw, 40px); }  /* final photo/video: a bit wider than the grid */
 .p-head { display: grid; grid-template-columns: 1fr 2.2fr; gap: var(--gap); padding-top: clamp(30px, 5vw, 70px); padding-bottom: clamp(28px, 4vw, 48px); }
 .p-head h1 { font-size: 16px; font-weight: 500; letter-spacing: .02em; }
 .p-desc p { font-size: 13px; line-height: 1.65; margin-bottom: 12px; max-width: 62ch; }
