@@ -64,7 +64,7 @@
 
   // ----- Project page -----
   // Text together at the top, then the photos: small ones in rows of 3,
-  // and the LAST TWO photos/videos bigger, side by side.
+  // and the LAST photo/video big and full width (the final result).
   function renderProject() {
     const proj = $("#project");
     if (!proj) return;
@@ -77,7 +77,7 @@
 
     const paras = [].concat(tr(p, "description") || []).filter(Boolean);
     const files = p.photos || [];
-    const split = files.length > 2 ? files.length - 2 : 0;
+    const split = files.length > 1 ? files.length - 1 : 0;
     const m = (f) => `<figure class="g-item">${media(p, f, alt, true)}</figure>`;
     const info = [tr(p, "type"), ...(tr(p, "details") || []), p.year].filter(Boolean);
     proj.innerHTML = `
