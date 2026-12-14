@@ -16,9 +16,9 @@
 const SITE = {
   name: "Nicole Medina",
   tagline: "", // middle of the top bar: leave empty, or write something here later
-  email: "hello@example.com",
-  instagram: "https://instagram.com/",
-  linkedin: "https://linkedin.com/",
+  email: "medinamanernicole@gmail.com",
+  instagram: "https://www.instagram.com/nicolemedinamaner/",
+  linkedin: "https://www.linkedin.com/in/nicolemedinam",
   location: "Spain",
 };
 
