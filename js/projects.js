@@ -19,7 +19,7 @@ const SITE = {
   email: "medinamanernicole@gmail.com",
   instagram: "https://www.instagram.com/nicolemedinamaner/",
   linkedin: "https://www.linkedin.com/in/nicolemedinam",
-  location: "Spain",
+  location: "Barcelona, Spain",
 };
 
 const PROJECTS = [
