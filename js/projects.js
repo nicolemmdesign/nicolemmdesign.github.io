@@ -10,7 +10,8 @@
 
   "folder" must match the folder name exactly.
   "cover" is the square photo shown on the home page (a square photo looks best).
-  "photos" are the big photos shown on the project page, in order.
+  "photos" are ALL the photos and videos (.mp4) of the project page, in order.
+     The text paragraphs are placed between them automatically.
 */
 
 const SITE = {
@@ -29,7 +30,7 @@ const PROJECTS = [
     year: "2025",
     type: "",
     cover: "01.jpg",
-    photos: ["02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.mp4", "07.mp4"],
+    photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "07.mp4", "05.jpg", "06.mp4"],
     // Several paragraphs: put each one in quotes, separated by commas, between [ ]
     description: [
       "The goal of this project was to take recycled plastics and turn them into a design product that gives value to the material. The challenge was to design an object of value that champions the use of waste, combining design, functionality and sustainability, so that it awakens emotion and affection in the user despite its origin.",
@@ -51,7 +52,7 @@ const PROJECTS = [
     year: "2026",
     type: "Lighting · Product design",
     cover: "cover.svg",
-    photos: ["photo-1.svg", "photo-2.svg"],
+    photos: ["cover.svg", "photo-1.svg", "photo-2.svg"],
     description:
       "Placeholder text. Write two or three sentences about the brief, your idea, and what came out of it.",
     details: ["Materials: aluminium, PLA", "Tools: SolidWorks, KeyShot", "University project"],
@@ -62,7 +63,7 @@ const PROJECTS = [
     year: "2026",
     type: "Furniture",
     cover: "cover.svg",
-    photos: ["photo-1.svg", "photo-2.svg"],
+    photos: ["cover.svg", "photo-1.svg", "photo-2.svg"],
     description: "Placeholder text. What problem does it solve? How was it made?",
     details: ["Materials: plywood, steel", "Prototype 1:1"],
   },
@@ -72,7 +73,7 @@ const PROJECTS = [
     year: "2025",
     type: "Consumer electronics",
     cover: "cover.svg",
-    photos: ["photo-1.svg", "photo-2.svg"],
+    photos: ["cover.svg", "photo-1.svg", "photo-2.svg"],
     description: "Placeholder text.",
     details: ["Team project"],
   },
@@ -82,7 +83,7 @@ const PROJECTS = [
     year: "2025",
     type: "Kitchenware · CMF",
     cover: "cover.svg",
-    photos: ["photo-1.svg", "photo-2.svg"],
+    photos: ["cover.svg", "photo-1.svg", "photo-2.svg"],
     description: "Placeholder text.",
     details: [],
   },
@@ -92,7 +93,7 @@ const PROJECTS = [
     year: "2024",
     type: "Home · Ceramics",
     cover: "cover.svg",
-    photos: ["photo-1.svg", "photo-2.svg"],
+    photos: ["cover.svg", "photo-1.svg", "photo-2.svg"],
     description: "Placeholder text.",
     details: [],
   },
@@ -102,7 +103,7 @@ const PROJECTS = [
     year: "2024",
     type: "Mobility",
     cover: "cover.svg",
-    photos: ["photo-1.svg", "photo-2.svg"],
+    photos: ["cover.svg", "photo-1.svg", "photo-2.svg"],
     description: "Placeholder text.",
     details: [],
   },
