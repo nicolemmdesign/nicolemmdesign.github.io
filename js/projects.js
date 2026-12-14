@@ -48,6 +48,27 @@ const PROJECTS = [
     details: [],
   },
   {
+    folder: "glass-maker",
+    title: "Glass maker",
+    year: "",
+    type: "",
+    cover: "01.jpg",
+    photos: ["02.jpg"],
+    description: [
+      "Working with glass is a constant exploration of fire, material and creativity.",
+      "There is something hypnotic about working with fire: the mix of intensity and calm teaches you to slow down, observe and pay attention to every movement. Glass demands patience, precision and delicacy, but it also forces you to adapt constantly. Every piece is different, and every process brings unexpected situations that call for creativity and the ability to improvise.",
+      "What I enjoy most is letting myself be carried by the process. When I start working with fire, everything else disappears. Glass is a material that sparks my curiosity, challenges me constantly and turns every creation into a unique experience.",
+      "For confidentiality reasons, the final pieces cannot be shown. This section therefore focuses on the process, the techniques and the exploration behind each creation.",
+    ],
+    description_es: [
+      "Trabajar con vidrio es una exploración constante del fuego, el material y la creatividad.",
+      "Hay algo hipnótico al trabajar con fuego: la combinación de intensidad y calma que te enseña a ir despacio, observar y prestar atención en cada movimiento. El vidrio requiere paciencia, precisión y delicadeza, pero también te obliga a adaptarte constantemente. Cada pieza es diferente y cada proceso trae consigo situaciones inesperadas que requieren creatividad y capacidad de improvisación.",
+      "Lo que más disfruto es dejarme llevar por el proceso. Cuando empiezo a trabajar con fuego, todo lo demás desaparece. El vidrio es un material que despierta mi curiosidad, me reta constantemente y convierte cada creación en una experiencia única.",
+      "Por motivos de confidencialidad, no es posible mostrar las piezas finales. Por ello, este apartado se centra en el proceso, las técnicas y la exploración que hay detrás de cada creación.",
+    ],
+    details: [],
+  },
+  {
     folder: "desk-lamp",
     title: "Desk Lamp",
     year: "2026",

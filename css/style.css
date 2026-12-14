@@ -76,6 +76,7 @@ img { display: block; width: 100%; height: auto; }
 .p-desc p { font-size: 13px; line-height: 1.65; margin-bottom: 12px; max-width: 62ch; }
 .g-item { margin: 0; }
 .g-item img, .g-item video { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.g-big .g-item img, .g-big .g-item video { width: auto; max-width: 100%; max-height: 85vh; margin: 0 auto; }
 .g-small { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-bottom: var(--gap); }
 .g-small .g-item img, .g-small .g-item video { aspect-ratio: 4 / 5; object-fit: cover; }
 .g-big { display: grid; gap: var(--gap); }
