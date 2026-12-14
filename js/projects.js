@@ -53,7 +53,7 @@ const PROJECTS = [
     year: "",
     type: "",
     cover: "01.jpg",
-    photos: ["02.jpg", "03b.mp4"],
+    photos: ["02.jpg", "03c.mp4"],
     description: [
       "Working with glass is a constant exploration of fire, material and creativity.",
       "There is something hypnotic about working with fire: the mix of intensity and calm teaches you to slow down, observe and pay attention to every movement. Glass demands patience, precision and delicacy, but it also forces you to adapt constantly. Every piece is different, and every process brings unexpected situations that call for creativity and the ability to improvise.",
