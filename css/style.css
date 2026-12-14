@@ -69,6 +69,7 @@ img { display: block; width: 100%; height: auto; }
 }
 .p-head h1 { font-size: 20px; font-weight: 500; line-height: 1.2; }
 .p-desc { max-width: 60ch; margin-bottom: 14px; }
+.p-desc p { margin-bottom: 12px; }
 .p-details { list-style: none; color: var(--muted); }
 .p-photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: 0 var(--pad); align-items: start; }
 .p-photos img, .p-photos video { display: block; width: 100%; height: auto; border-radius: var(--radius); }

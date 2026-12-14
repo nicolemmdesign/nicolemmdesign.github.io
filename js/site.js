@@ -75,7 +75,7 @@
       <header class="p-head">
         <h1>${esc(tr(p, "title"))}</h1>
         <div class="p-info">
-          <p class="p-desc">${esc(tr(p, "description") || "")}</p>
+          <div class="p-desc">${[].concat(tr(p, "description") || []).map((t) => `<p>${esc(t)}</p>`).join("")}</div>
           <ul class="p-details">
             ${[tr(p, "type"), p.year, ...(tr(p, "details") || [])].filter(Boolean).map((d) => `<li>${esc(d)}</li>`).join("")}
           </ul>

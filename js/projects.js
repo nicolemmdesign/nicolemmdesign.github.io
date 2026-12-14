@@ -30,7 +30,19 @@ const PROJECTS = [
     type: "",
     cover: "01.jpg",
     photos: ["02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.mp4"],
-    description: "",
+    // Several paragraphs: put each one in quotes, separated by commas, between [ ]
+    description: [
+      "The goal of this project was to take recycled plastics and turn them into a design product that gives value to the material. The challenge was to design an object of value that champions the use of waste, combining design, functionality and sustainability, so that it awakens emotion and affection in the user despite its origin.",
+      "Petra is a design piece that champions the value of recycled plastic and transforms the way reused materials are still seen. Through its form, its texture and its presence, it shows that sustainable can also be beautiful.",
+      "Every line, every colour and every texture is born from a conscious process, in which the material's past becomes the soul of the object.",
+      "Petra gives a second life to what was thrown away. Its design communicates a purpose, a change of mindset, a more responsible way of living and creating. Petra goes beyond its function: a piece made of 100% recycled plastic, with history, impact and emotion.",
+    ],
+    description_es: [
+      "El objetivo de este proyecto era, a partir de plásticos reciclados, producir un producto de diseño que diera valor al material. El reto era diseñar un artículo de valor que reivindicara el uso de los desechos, combinando diseño, funcionalidad y sostenibilidad, con la finalidad de que despierte emoción y afecto en el usuario a pesar de su origen.",
+      "Petra es una pieza de diseño que reivindica el valor del plástico reciclado y transforma la percepción que aún se tiene sobre los materiales reutilizados. A través de su forma, su textura y su presencia, demuestra que lo sostenible también puede ser bello.",
+      "Cada línea, cada color y cada textura nacen de un proceso consciente, en el que el pasado del material se convierte en el alma del objeto.",
+      "Petra da una segunda vida a lo que fue descartado. Su diseño comunica un propósito, un cambio de mentalidad, una forma de habitar y crear más responsable. Petra trasciende su función: una pieza 100% de plástico reciclado con historia, impacto y emoción.",
+    ],
     details: [],
   },
   {
